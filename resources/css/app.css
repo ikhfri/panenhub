@@ -1,0 +1,62 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+
+    --color-brand: #245C3A;
+    --color-sage: #A8C5A0;
+    --color-background: #F8F6EF;
+    --color-accent: #E99A45;
+    --color-text: #292F2B;
+    --color-surface: #FFFFFF;
+
+    --color-border: #E5E7EB;
+    --color-muted: #737B74;
+}
+
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        @apply bg-background text-text font-sans antialiased;
+    }
+}
+
+@layer components {
+    .container-main {
+        @apply mx-auto w-full max-w-7xl px-5 md:px-8;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2
+        rounded-xl bg-brand px-5 py-3 text-sm font-semibold
+        text-white hover:bg-[#19482C];
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2
+        rounded-xl border border-border bg-surface px-5 py-3
+        text-sm font-semibold text-text hover:bg-sage/20;
+    }
+
+    .input-field {
+        @apply w-full rounded-xl border border-border bg-surface
+        px-4 py-3 text-sm text-text outline-none
+        placeholder:text-muted focus:border-brand
+        focus:ring-2 focus:ring-brand/10;
+    }
+
+    .section-heading {
+        @apply text-2xl font-bold tracking-tight text-text md:text-3xl;
+    }
+
+    .product-card {
+        @apply overflow-hidden rounded-2xl border border-border
+        bg-surface transition-shadow hover:shadow-md;
+    }
+}
