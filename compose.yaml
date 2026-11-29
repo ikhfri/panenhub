@@ -1,0 +1,99 @@
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+
+    container_name: panenhub-app
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: https://panenhub.titiknol.site
+
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      FILESYSTEM_DISK: local
+      LOG_CHANNEL: stderr
+
+    volumes:
+      - panenhub_storage:/var/www/html/storage
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - panenhub
+      - proxy
+
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: nginx
+
+    container_name: panenhub-nginx
+    restart: unless-stopped
+
+    volumes:
+      - panenhub_storage:/var/www/html/storage:ro
+
+    depends_on:
+      - app
+
+    networks:
+      - panenhub
+      - proxy
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.panenhub.rule=Host(`panenhub.titiknol.site`)"
+      - "traefik.http.routers.panenhub.entrypoints=websecure"
+      - "traefik.http.routers.panenhub.tls=true"
+      - "traefik.http.routers.panenhub.tls.certresolver=letsencrypt"
+      - "traefik.http.services.panenhub.loadbalancer.server.port=80"
+
+  db:
+    image: mysql:8.4
+    container_name: panenhub-db
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    volumes:
+      - panenhub_mysql:/var/lib/mysql
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - panenhub
+
+volumes:
+  panenhub_mysql:
+  panenhub_storage:
+
+networks:
+  panenhub:
+    driver: bridge
+
+  proxy:
+    external: true
