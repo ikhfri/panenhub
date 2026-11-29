@@ -60,7 +60,7 @@
             <input type="hidden" name="sort" value="{{ $sort }}">
 
             <button type="submit"
-                class="rounded-lg bg-[#245C3A] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#19482D]">
+                class="rounded-lg bg-brand px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#19482D]">
                 Cari produk
             </button>
         </form>
@@ -97,7 +97,7 @@
             <a href="{{ route('marketplace', ['search' => $search, 'sort' => $sort]) }}"
                 class="flex shrink-0 items-center gap-2 rounded-lg border px-4 py-3 text-sm font-semibold transition
                 {{ !$selectedCategory
-                    ? 'border-[#245C3A] bg-[#245C3A] text-white'
+                    ? 'border-brand bg-brand text-white'
                     : 'border-[#E7EBE4] bg-white text-[#69766A] hover:border-[#AFC8A9]' }}">
                 Semua produk
             </a>
@@ -111,7 +111,7 @@
                 ]) }}"
                     class="flex shrink-0 items-center gap-3 rounded-lg border px-4 py-3 transition
                     {{ $selectedCategory === $category->slug
-                        ? 'border-[#245C3A] bg-[#EDF4E9] text-[#245C3A]'
+                        ? 'border-brand bg-[#EDF4E9] text-brand'
                         : 'border-[#E7EBE4] bg-white text-[#69766A] hover:border-[#AFC8A9]' }}">
 
                     <span class="flex h-8 w-8 items-center justify-center rounded-lg
@@ -228,7 +228,7 @@
                             <label class="flex cursor-pointer items-center gap-3 text-sm text-[#69766A]">
                                 <input type="radio" name="category" value=""
                                     @checked($selectedCategory === '')
-                                    class="accent-[#245C3A]">
+                                    class="accent-brand">
                                 Semua kategori
                             </label>
 
@@ -237,7 +237,7 @@
                                     <input type="radio" name="category"
                                         value="{{ $category->slug }}"
                                         @checked($selectedCategory === $category->slug)
-                                        class="accent-[#245C3A]">
+                                        class="accent-brand">
                                     {{ $category->name }}
                                 </label>
                             @endforeach
@@ -245,7 +245,7 @@
                         </div>
 
                         <button type="submit"
-                            class="mt-6 w-full rounded-lg bg-[#245C3A] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#19482D]">
+                            class="mt-6 w-full rounded-lg bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#19482D]">
                             Terapkan filter
                         </button>
                     </form>
@@ -290,13 +290,13 @@
             </span>
 
             @if ($search)
-                <span class="rounded-md bg-[#EDF4E9] px-3 py-1.5 text-xs font-medium text-[#245C3A]">
+                <span class="rounded-md bg-[#EDF4E9] px-3 py-1.5 text-xs font-medium text-brand">
                     Pencarian: {{ $search }}
                 </span>
             @endif
 
             @if ($selectedCategory)
-                <span class="rounded-md bg-[#EDF4E9] px-3 py-1.5 text-xs font-medium text-[#245C3A]">
+                <span class="rounded-md bg-[#EDF4E9] px-3 py-1.5 text-xs font-medium text-brand">
                     {{ $selectedCategoryName ?? $selectedCategory }}
                 </span>
             @endif
@@ -328,10 +328,10 @@
                                 src="{{ asset('storage/' . $product->primaryImage->image_path) }}"
                                 alt="{{ $product->name }}"
                                 loading="lazy"
-                                class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+                                class="aspect-4/3 w-full object-cover transition duration-500 group-hover:scale-105"
                             >
                         @else
-                            <div class="flex aspect-[4/3] items-center justify-center text-sm text-[#89958A]">
+                            <div class="flex aspect-4/3 items-center justify-center text-sm text-[#89958A]">
                                 Tidak ada gambar
                             </div>
                         @endif
@@ -382,7 +382,7 @@
                                 : number_format($price, 2, ',', '.');
                         @endphp
 
-                        <p class="mt-2 text-base font-extrabold text-[#245C3A]">
+                        <p class="mt-2 text-base font-extrabold text-brand">
                             Rp{{ $formattedPrice }}
                             <span class="text-xs font-medium text-[#929B92]">
                                 / {{ $product->unit }}
@@ -447,7 +447,7 @@
             </p>
 
             <a href="{{ route('marketplace') }}"
-                class="mt-6 inline-flex rounded-lg bg-[#245C3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#19482D]">
+                class="mt-6 inline-flex rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#19482D]">
                 Lihat semua produk
             </a>
 

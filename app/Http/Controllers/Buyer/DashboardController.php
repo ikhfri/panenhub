@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Buyer;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Report;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -12,6 +13,7 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
+        // ORDERS
         $orders = Order::where('buyer_id', $user->id);
 
         $totalOrders = (clone $orders)->count();
@@ -25,16 +27,36 @@ class DashboardController extends Controller
             ->count();
 
         $activeOrders = (clone $orders)
-            ->whereIn('status', ['accepted'])
+            ->where('status', 'accepted')
             ->count();
 
+        // CART
         $cartCount = $user->cart()
             ->withCount('items')
             ->first()
             ?->items_count ?? 0;
 
+        // RECENT ORDERS
         $recentOrders = (clone $orders)
             ->with(['farmer', 'items'])
+            ->latest()
+            ->take(5)
+            ->get();
+
+        // REPORTS / PENGADUAN
+        $reports = Report::where('reporter_id', $user->id);
+
+        $totalReports = (clone $reports)->count();
+
+        $pendingReports = (clone $reports)
+            ->whereIn('status', ['pending', 'reviewing'])
+            ->count();
+
+        $resolvedReports = (clone $reports)
+            ->where('status', 'resolved')
+            ->count();
+
+        $recentReports = (clone $reports)
             ->latest()
             ->take(5)
             ->get();
@@ -46,7 +68,11 @@ class DashboardController extends Controller
             'activeOrders',
             'completedOrders',
             'cartCount',
-            'recentOrders'
+            'recentOrders',
+            'totalReports',
+            'pendingReports',
+            'resolvedReports',
+            'recentReports'
         ));
     }
 }

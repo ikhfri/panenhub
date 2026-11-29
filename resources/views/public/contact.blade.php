@@ -41,6 +41,7 @@
 
             <div class="mt-9 space-y-7">
 
+                {{-- EMAIL --}}
                 <div class="flex gap-4">
                     <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sage/30 text-brand">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24"
@@ -58,6 +59,7 @@
                     </div>
                 </div>
 
+                {{-- PHONE --}}
                 <div class="flex gap-4">
                     <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sage/30 text-brand">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24"
@@ -75,6 +77,7 @@
                     </div>
                 </div>
 
+                {{-- LOCATION --}}
                 <div class="flex gap-4">
                     <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sage/30 text-brand">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24"
@@ -95,6 +98,7 @@
 
             </div>
 
+            {{-- INFORMATION BOX --}}
             <div class="mt-10 rounded-2xl bg-[#F8F6EF] p-5">
                 <h3 class="font-bold text-text">Butuh bantuan transaksi?</h3>
                 <p class="mt-2 text-sm leading-6 text-muted">
@@ -116,90 +120,161 @@
                 Isi formulir berikut untuk menyampaikan pertanyaan atau masukan.
             </p>
 
-            {{-- UI form; sambungkan ke backend contact handler sebelum digunakan --}}
-            <form action="#" method="POST" class="mt-7 space-y-5">
-                @csrf
-
-                <div>
-                    <label for="name" class="mb-2 block text-sm font-semibold text-text">
-                        Nama Lengkap
-                    </label>
-
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Masukkan nama Anda"
-                        class="input-field"
-                        required
-                    >
+            {{-- SUCCESS MESSAGE --}}
+            @if (session('success'))
+                <div class="mt-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+                    {{ session('success') }}
                 </div>
+            @endif
 
-                <div>
-                    <label for="email" class="mb-2 block text-sm font-semibold text-text">
-                        Email
-                    </label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="nama@email.com"
-                        class="input-field"
-                        required
-                    >
+            {{-- VALIDATION ERRORS --}}
+            @if ($errors->any())
+                <div class="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    <p class="font-semibold">Pesan belum dapat dikirim.</p>
+                    <ul class="mt-2 list-inside list-disc space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
+            @endif
 
-                <div>
-                    <label for="subject" class="mb-2 block text-sm font-semibold text-text">
-                        Subjek
-                    </label>
+            
+<form action="{{ route('contact.store') }}" method="POST" class="mt-7 space-y-5">
+    @csrf
 
-                    <select
-                        id="subject"
-                        name="subject"
-                        class="input-field"
-                        required
-                    >
-                        <option value="" disabled selected>
-                            Pilih topik pesan
-                        </option>
-                        <option value="Informasi Umum">Informasi Umum</option>
-                        <option value="Bantuan Akun">Bantuan Akun</option>
-                        <option value="Pendaftaran Petani">Pendaftaran Petani</option>
-                        <option value="Saran dan Masukan">Saran dan Masukan</option>
-                        <option value="Laporan">Laporan</option>
-                        <option value="Lainnya">Lainnya</option>
-                    </select>
-                </div>
+    @guest
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+            Silakan login terlebih dahulu untuk mengirim laporan pengaduan.
+            <a href="{{ route('login') }}" class="font-bold underline">
+                Login sekarang
+            </a>
+        </div>
+    @endguest
 
-                <div>
-                    <label for="message" class="mb-2 block text-sm font-semibold text-text">
-                        Pesan
-                    </label>
+    @auth
+        <div class="rounded-xl bg-[#F8F6EF] p-4">
+            <p class="text-sm font-semibold text-text">
+                {{ auth()->user()->name }}
+            </p>
+            <p class="mt-1 text-sm text-muted">
+                {{ auth()->user()->email }}
+            </p>
+        </div>
+    @endauth
 
-                    <textarea
-                        id="message"
-                        name="message"
-                        rows="5"
-                        placeholder="Tuliskan pesan Anda..."
-                        class="input-field resize-y"
-                        required
-                    ></textarea>
-                </div>
+    <div>
+        <label for="name" class="mb-2 block text-sm font-semibold text-text">
+            Nama Lengkap
+        </label>
 
-                <button
-                    type="submit"
-                    class="btn-primary w-full"
+        <input
+            type="text"
+            id="name"
+            name="name"
+            value="{{ old('name', auth()->user()?->name) }}"
+            placeholder="Masukkan nama Anda"
+            class="input-field"
+            maxlength="100"
+            required
+        >
+        @error('name')
+            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label for="email" class="mb-2 block text-sm font-semibold text-text">
+            Email
+        </label>
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ old('email', auth()->user()?->email) }}"
+            placeholder="nama@email.com"
+            class="input-field"
+            maxlength="150"
+            required
+        >
+        @error('email')
+            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label for="subject" class="mb-2 block text-sm font-semibold text-text">
+            Subjek Pengaduan
+        </label>
+
+        <select
+            id="subject"
+            name="subject"
+            class="input-field"
+            required
+        >
+            <option value="" disabled {{ old('subject') ? '' : 'selected' }}>
+                Pilih topik pengaduan
+            </option>
+
+            @foreach ([
+                'Informasi Umum',
+                'Bantuan Akun',
+                'Pendaftaran Petani',
+                'Saran dan Masukan',
+                'Laporan',
+                'Lainnya'
+            ] as $subject)
+                <option
+                    value="{{ $subject }}"
+                    {{ old('subject') === $subject ? 'selected' : '' }}
                 >
-                    Kirim Pesan
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/>
-                    </svg>
-                </button>
-            </form>
+                    {{ $subject }}
+                </option>
+            @endforeach
+        </select>
+
+        @error('subject')
+            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label for="message" class="mb-2 block text-sm font-semibold text-text">
+            Detail Pengaduan
+        </label>
+
+        <textarea
+            id="message"
+            name="message"
+            rows="5"
+            maxlength="3000"
+            placeholder="Jelaskan pertanyaan, kendala, atau pengaduan Anda..."
+            class="input-field resize-y"
+            required
+        >{{ old('message') }}</textarea>
+
+        @error('message')
+            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <button
+        type="submit"
+        class="btn-primary w-full"
+        @guest disabled @endguest
+    >
+        Kirim Pengaduan
+
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/>
+        </svg>
+    </button>
+</form>
+
         </div>
 
     </div>

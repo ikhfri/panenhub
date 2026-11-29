@@ -4,10 +4,10 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\HomeController;
 
-
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MarketplaceController;
 use App\Http\Controllers\ProductDetailController;
+use App\Http\Controllers\ContactController;
 
 use App\Http\Controllers\Buyer\CartController;
 use App\Http\Controllers\Buyer\CheckoutController;
@@ -220,3 +220,11 @@ Route::prefix('account')
 
 });
 
+// Halaman kontak
+Route::get('/contact', function () {
+    return view('public.contact');
+})->name('contact');
+
+// Proses kirim pesan
+Route::post('/contact', [ContactController::class, 'store'])
+    ->name('contact.store');

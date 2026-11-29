@@ -46,7 +46,7 @@
                 </div>
 
                 <button type="submit"
-                    class="rounded-lg bg-[#245C3A] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#19482D]">
+                    class="rounded-lg bg-brand px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#19482D]">
                     Cari produk
                 </button>
             </form>
@@ -78,12 +78,12 @@
         <div class="relative">
             <div class="relative overflow-hidden rounded-2xl">
                 <img
-                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkcckHaEo_mQzn9r8N5f8H9_NH07Ub4G6enHj3v4GTX8T5qGiXftpwBKGC&s=10"
                     alt="Perkebunan hijau"
-                    class="h-[350px] w-full object-cover sm:h-[480px]"
+                    class="h-87.5 w-full object-cover sm:h-120"
                 >
 
-                <div class="absolute inset-0 bg-gradient-to-t from-[#163D2B]/45 via-transparent to-transparent"></div>
+                <div class="absolute inset-0 bg-linear-to-t from-[#163D2B]/45 via-transparent to-transparent"></div>
 
                 <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7">
                     <p class="text-xs font-medium text-white/80">
@@ -165,7 +165,7 @@
         </div>
 
         <a href="{{ route('marketplace') }}"
-            class="hidden text-sm font-semibold text-[#43834D] transition hover:text-[#245C3A] sm:inline-flex">
+            class="hidden text-sm font-semibold text-[#43834D] transition hover:text-brand sm:inline-flex">
             Lihat semua →
         </a>
     </div>
@@ -177,7 +177,7 @@
             <a href="{{ route('marketplace', ['category' => $category->slug]) }}"
                 class="group flex items-center gap-4 rounded-xl border border-[#E9EDE6] bg-white p-4 transition hover:border-[#A9C7A4] hover:bg-[#F8FAF6] sm:p-5">
 
-                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EDF4E9] text-[#43834D] transition group-hover:bg-[#245C3A] group-hover:text-white">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EDF4E9] text-[#43834D] transition group-hover:bg-brand group-hover:text-white">
 
                     @switch($category->slug)
 
@@ -281,7 +281,7 @@
             </div>
 
             <a href="{{ route('marketplace') }}"
-                class="hidden text-sm font-semibold text-[#43834D] transition hover:text-[#245C3A] sm:inline-flex">
+                class="hidden text-sm font-semibold text-[#43834D] transition hover:text-brand sm:inline-flex">
                 Lihat semua →
             </a>
         </div>
@@ -330,7 +330,7 @@
                             </h3>
                         </a>
 
-                        <p class="mt-2 text-base font-extrabold text-[#245C3A]">
+                        <p class="mt-2 text-base font-extrabold text-brand">
                             Rp{{ number_format($product->price, 0, ',', '.') }}
 
                             <span class="text-xs font-medium text-[#929B92]">
@@ -376,7 +376,7 @@
 
         <div class="mt-8 text-center sm:hidden">
             <a href="{{ route('marketplace') }}"
-                class="inline-flex rounded-lg bg-[#245C3A] px-6 py-3 text-sm font-semibold text-white">
+                class="inline-flex rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white">
                 Lihat semua produk
             </a>
         </div>
@@ -388,7 +388,7 @@
 {{-- FARMER CTA --}}
 <section class="container-main py-16 sm:py-20">
 
-    <div class="grid overflow-hidden rounded-2xl bg-[#245C3A] lg:grid-cols-2">
+    <div class="grid overflow-hidden rounded-2xl bg-brand lg:grid-cols-2">
 
         <div class="flex flex-col justify-center px-7 py-12 sm:px-12 sm:py-16">
 
@@ -407,7 +407,7 @@
 
             <div class="mt-8">
                 <a href="{{ route('register') }}"
-                    class="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-[#245C3A] transition hover:bg-[#EDF4E9]">
+                    class="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-brand transition hover:bg-[#EDF4E9]">
                     Mulai bergabung
                     <span>→</span>
                 </a>
@@ -415,14 +415,14 @@
 
         </div>
 
-        <div class="relative min-h-[260px] lg:min-h-full">
+        <div class="relative min-h-65 lg:min-h-full">
             <img
                 src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=1000&q=85"
                 alt="Petani lokal di perkebunan"
                 loading="lazy"
                 class="absolute inset-0 h-full w-full object-cover"
             >
-            <div class="absolute inset-0 bg-gradient-to-r from-[#245C3A]/30 to-transparent"></div>
+            <div class="absolute inset-0 bg-linear-gradient-to-r from-brand/30 to-transparent"></div>
         </div>
 
     </div>
