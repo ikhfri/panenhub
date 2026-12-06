@@ -190,11 +190,34 @@
         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
     @enderror
 
+    <label class="mb-2 mt-4 block text-sm font-semibold text-[#292F2B]">
+        Atau URL Gambar
+    </label>
+
+    <textarea
+        name="image_urls"
+        rows="3"
+        placeholder="https://contoh.com/tomat.jpg"
+        class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#245C3A]"
+    >{{ is_array(old('image_urls')) ? implode("\n", old('image_urls')) : old('image_urls') }}</textarea>
+
+    <p class="mt-1 text-xs text-gray-500">
+        Satu URL per baris (http/https). Total gambar file dan URL maksimal 5.
+    </p>
+
+    @error('image_urls')
+        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+    @enderror
+
+    @error('image_urls.*')
+        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+    @enderror
+
     @if ($product && $product->images->isNotEmpty())
         <div class="mt-4 flex flex-wrap gap-3">
             @foreach ($product->images as $image)
                 <img
-                    src="{{ asset('storage/' . $image->image_path) }}"
+                    src="{{ $image->url }}"
                     alt="Gambar {{ $product->name }}"
                     class="h-20 w-20 rounded-xl border border-gray-200 object-cover"
                 >

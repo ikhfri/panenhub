@@ -6,10 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ProductController extends Controller
 {
@@ -38,6 +39,8 @@ class ProductController extends Controller
     {
         $farmer = $request->user()->farmerProfile;
 
+        $this->normalizeImageUrls($request);
+
         $validated = $request->validate([
             'category_id' => [
                 'required',
@@ -51,7 +54,11 @@ class ProductController extends Controller
             'status' => ['required', Rule::in(['draft', 'active'])],
             'images' => ['nullable', 'array', 'max:5'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image_urls' => ['nullable', 'array', 'max:5'],
+            'image_urls.*' => ['url:http,https', 'max:2048'],
         ]);
+
+        $this->ensureImageLimit($request);
 
         if (
             $validated['status'] === 'active' &&
@@ -65,8 +72,9 @@ class ProductController extends Controller
         }
 
         $images = $request->file('images', []);
+        $imageUrls = $validated['image_urls'] ?? [];
 
-        DB::transaction(function () use ($validated, $farmer, $images) {
+        DB::transaction(function () use ($validated, $farmer, $images, $imageUrls) {
             $product = $farmer->products()->create([
                 'category_id' => $validated['category_id'],
                 'name' => $validated['name'],
@@ -78,15 +86,7 @@ class ProductController extends Controller
                 'status' => $validated['status'],
             ]);
 
-            foreach ($images as $index => $image) {
-                $path = $image->store('products', 'public');
-
-                $product->images()->create([
-                    'image_path' => $path,
-                    'is_primary' => $index === 0,
-                    'sort_order' => $index,
-                ]);
-            }
+            $this->attachImages($product, $images, $imageUrls);
         });
 
         return redirect()
@@ -116,6 +116,8 @@ class ProductController extends Controller
 
         $farmer = $request->user()->farmerProfile;
 
+        $this->normalizeImageUrls($request);
+
         $validated = $request->validate([
             'category_id' => [
                 'required',
@@ -129,7 +131,11 @@ class ProductController extends Controller
             'status' => ['required', Rule::in(['draft', 'active'])],
             'images' => ['nullable', 'array', 'max:5'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image_urls' => ['nullable', 'array', 'max:5'],
+            'image_urls.*' => ['url:http,https', 'max:2048'],
         ]);
+
+        $this->ensureImageLimit($request);
 
         if (
             $validated['status'] === 'active' &&
@@ -143,8 +149,9 @@ class ProductController extends Controller
         }
 
         $images = $request->file('images', []);
+        $imageUrls = $validated['image_urls'] ?? [];
 
-        DB::transaction(function () use ($validated, $product, $images) {
+        DB::transaction(function () use ($validated, $product, $images, $imageUrls) {
             $product->update([
                 'category_id' => $validated['category_id'],
                 'name' => $validated['name'],
@@ -159,17 +166,7 @@ class ProductController extends Controller
                 'status' => $validated['status'],
             ]);
 
-            $lastSortOrder = $product->images()->max('sort_order') ?? -1;
-
-            foreach ($images as $index => $image) {
-                $path = $image->store('products', 'public');
-
-                $product->images()->create([
-                    'image_path' => $path,
-                    'is_primary' => $product->images()->count() === 0,
-                    'sort_order' => $lastSortOrder + $index + 1,
-                ]);
-            }
+            $this->attachImages($product, $images, $imageUrls);
         });
 
         return redirect()
@@ -186,6 +183,62 @@ class ProductController extends Controller
         return redirect()
             ->route('farmer.products.index')
             ->with('success', 'Produk berhasil dihapus.');
+    }
+
+    /**
+     * Turn the "one URL per line" textarea into an array of URLs.
+     */
+    private function normalizeImageUrls(Request $request): void
+    {
+        $rawUrls = $request->input('image_urls');
+
+        if (! is_string($rawUrls)) {
+            return;
+        }
+
+        $request->merge([
+            'image_urls' => collect(preg_split('/\r\n|\r|\n/', $rawUrls))
+                ->map(fn (string $url): string => trim($url))
+                ->filter()
+                ->values()
+                ->all(),
+        ]);
+    }
+
+    private function ensureImageLimit(Request $request): void
+    {
+        $totalImages = count($request->file('images', [])) + count($request->input('image_urls', []));
+
+        if ($totalImages > 5) {
+            throw ValidationException::withMessages([
+                'images' => 'Total gambar (file dan URL) maksimal 5 per penyimpanan.',
+            ]);
+        }
+    }
+
+    /**
+     * Store uploaded files and external image URLs as product images.
+     *
+     * @param  array<int, UploadedFile>  $files
+     * @param  array<int, string>  $urls
+     */
+    private function attachImages(Product $product, array $files, array $urls): void
+    {
+        $imagePaths = array_merge(
+            array_map(fn (UploadedFile $file): string => $file->store('products', 'public'), $files),
+            $urls,
+        );
+
+        $hasPrimaryImage = $product->images()->where('is_primary', true)->exists();
+        $nextSortOrder = ($product->images()->max('sort_order') ?? -1) + 1;
+
+        foreach ($imagePaths as $index => $imagePath) {
+            $product->images()->create([
+                'image_path' => $imagePath,
+                'is_primary' => ! $hasPrimaryImage && $index === 0,
+                'sort_order' => $nextSortOrder + $index,
+            ]);
+        }
     }
 
     private function authorizeProduct(Request $request, Product $product): void
@@ -209,7 +262,7 @@ class ProductController extends Controller
                 ->when($ignoreId, fn ($query) => $query->where('id', '!=', $ignoreId))
                 ->exists()
         ) {
-            $slug = $baseSlug . '-' . $counter++;
+            $slug = $baseSlug.'-'.$counter++;
         }
 
         return $slug;

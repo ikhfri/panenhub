@@ -30,7 +30,10 @@ class MarketplaceController extends Controller
 
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhereHas('farmer', function ($farmerQuery) use ($search) {
+                        $farmerQuery->where('farm_name', 'like', "%{$search}%");
+                    });
             });
         }
 

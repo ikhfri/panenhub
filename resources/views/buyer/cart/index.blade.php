@@ -58,7 +58,7 @@
                                 <div class="h-28 w-full shrink-0 overflow-hidden rounded-xl bg-[#F3F5F1] sm:w-28">
                                     @if ($product->primaryImage)
                                         <img
-                                            src="{{ asset('storage/' . $product->primaryImage->image_path) }}"
+                                            src="{{ $product->primaryImage->url }}"
                                             alt="{{ $product->name }}"
                                             class="h-full w-full object-cover"
                                         >

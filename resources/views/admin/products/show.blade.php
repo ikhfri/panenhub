@@ -56,7 +56,7 @@
             <div class="overflow-hidden rounded-xl bg-[#F3F5F1]">
                 <img
                     id="main-product-image"
-                    src="{{ asset('storage/' . $productImages->first()->image_path) }}"
+                    src="{{ $productImages->first()->url }}"
                     alt="{{ $product->name }}"
                     class="h-72 w-full object-cover sm:h-96"
                 >
@@ -69,11 +69,11 @@
                         <button
                             type="button"
                             onclick="changeProductImage(this)"
-                            data-image="{{ asset('storage/' . $image->image_path) }}"
+                            data-image="{{ $image->url }}"
                             class="overflow-hidden rounded-lg border-2 border-transparent transition hover:border-[#245C3A]"
                         >
                             <img
-                                src="{{ asset('storage/' . $image->image_path) }}"
+                                src="{{ $image->url }}"
                                 alt="{{ $product->name }}"
                                 class="h-20 w-full object-cover sm:h-24"
                             >

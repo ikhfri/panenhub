@@ -1,4 +1,3 @@
-
 services:
   app:
     container_name: panenhub-app
@@ -23,21 +22,10 @@ services:
         condition: service_healthy
 
     volumes:
+      # Public uploads (product images) - same volume/path as before, existing files are kept
       - panenhub_storage:/var/www/html/storage/app/public
-
-    networks:
-      - panenhub
-
-  nginx:
-    container_name: panenhub-nginx
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: nginx
-    restart: unless-stopped
-
-    depends_on:
-      - app
+      # Private uploads (payment proofs, "local" disk)
+      - panenhub_private_storage:/var/www/html/storage/app/private
 
     labels:
       - "traefik.enable=true"
@@ -81,6 +69,7 @@ services:
 volumes:
   panenhub_mysql_data:
   panenhub_storage:
+  panenhub_private_storage:
 
 networks:
   panenhub:

@@ -1,4 +1,3 @@
-
 @extends('layouts.public')
 
 @section('title', 'PanenHub — Hasil Pertanian Segar dari Petani Lokal')
@@ -8,7 +7,7 @@
 
 {{-- HERO --}}
 <section class="overflow-hidden bg-[#F7F8F3]">
-    <div class="container-main grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
+    <div class="container-main grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 lg:py-20">
 
         <div class="max-w-xl">
             <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#477B4E]">
@@ -16,9 +15,9 @@
                 MARKETPLACE PERTANIAN LOKAL
             </div>
 
-            <h1 class="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#28382D] sm:text-5xl lg:text-[62px]">
+            <h1 class="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#28382D] sm:text-5xl xl:text-[56px]">
                 Hasil bumi segar,
-                <span class="text-[#43834D]">langsung dari petani.</span>
+                <span class="block text-[#43834D]">langsung dari petani.</span>
             </h1>
 
             <p class="mt-6 max-w-lg text-sm leading-7 text-[#778078] sm:text-base">
@@ -51,36 +50,27 @@
                 </button>
             </form>
 
-            <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium text-[#657366]">
-                <span class="flex items-center gap-2">
-                    <svg class="h-4 w-4 text-[#43834D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/>
-                    </svg>
-                    Petani terverifikasi
-                </span>
+            @if ($categories->isNotEmpty())
+                <div class="mt-5 flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-medium text-[#657366]">Populer:</span>
 
-                <span class="flex items-center gap-2">
-                    <svg class="h-4 w-4 text-[#43834D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/>
-                    </svg>
-                    Pembayaran langsung
-                </span>
-
-                <span class="flex items-center gap-2">
-                    <svg class="h-4 w-4 text-[#43834D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/>
-                    </svg>
-                    Tanpa perantara
-                </span>
-            </div>
+                    @foreach ($categories->take(4) as $category)
+                        <a href="{{ route('marketplace', ['category' => $category->slug]) }}"
+                            class="rounded-full border border-[#DCE5D8] bg-white px-3 py-1.5 text-xs font-semibold text-[#3F5A45] transition hover:border-brand hover:text-brand">
+                            {{ $category->name }}
+                        </a>
+                    @endforeach
+                </div>
+            @endif
         </div>
 
         <div class="relative">
             <div class="relative overflow-hidden rounded-2xl">
                 <img
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkcckHaEo_mQzn9r8N5f8H9_NH07Ub4G6enHj3v4GTX8T5qGiXftpwBKGC&s=10"
-                    alt="Perkebunan hijau"
-                    class="h-87.5 w-full object-cover sm:h-120"
+                    src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1200&q=80"
+                    alt="Aneka sayur dan buah segar di lapak pasar"
+                    fetchpriority="high"
+                    class="h-72 w-full object-cover sm:h-104 lg:h-120"
                 >
 
                 <div class="absolute inset-0 bg-linear-to-t from-[#163D2B]/45 via-transparent to-transparent"></div>
@@ -170,78 +160,26 @@
         </a>
     </div>
 
-    <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
 
         @forelse ($categories as $category)
 
             <a href="{{ route('marketplace', ['category' => $category->slug]) }}"
-                class="group flex items-center gap-4 rounded-xl border border-[#E9EDE6] bg-white p-4 transition hover:border-[#A9C7A4] hover:bg-[#F8FAF6] sm:p-5">
+                class="group flex flex-col gap-4 rounded-xl border border-[#E9EDE6] bg-white p-4 transition hover:border-[#A9C7A4] hover:bg-[#F8FAF6] sm:p-5">
 
                 <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EDF4E9] text-[#43834D] transition group-hover:bg-brand group-hover:text-white">
 
-                    @switch($category->slug)
-
-                        @case('sayuran')
-                            {{-- Vegetable / Leaf --}}
-                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 4C11 4 5 8 5 15a5 5 0 0 0 5 5c7 0 10-7 10-16Z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 22c4-6 8-10 14-14"/>
-                                <path stroke-linecap="round" d="M10 14c-1-2-1-4-1-5m4 2c2 0 4 0 5-1"/>
-                            </svg>
-                            @break
-
-                        @case('buah-buahan')
-                            {{-- Apple --}}
-                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7c-2-3 0-5 2-5m-2 5C7 4 3 8 3 13c0 5 3 9 7 9 1 0 2-.5 3-.5s2 .5 3 .5c4 0 7-4 7-9 0-5-4-9-9-6"/>
-                                <path stroke-linecap="round" d="M12 7c2-2 4-3 6-3"/>
-                            </svg>
-                            @break
-
-                        @case('umbi-umbian')
-                            {{-- Carrot --}}
-                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 7c3-3 7-3 10 0l5 5-10 10L6 7Z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 7 3 3m3 4 1-5m-1 5-5-1"/>
-                                <path stroke-linecap="round" d="m10 12 2 1m1 3 2 1"/>
-                            </svg>
-                            @break
-
-                        @case('biji-bijian')
-                            {{-- Wheat --}}
-                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22V3"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10C8 10 6 7 6 5c4 0 6 2 6 5Zm0 5c-4 0-6-3-6-5 4 0 6 2 6 5Zm0-7c4 0 6-3 6-5-4 0-6 2-6 5Zm0 7c4 0 6-3 6-5-4 0-6 2-6 5Z"/>
-                            </svg>
-                            @break
-
-                        @case('rempah')
-                            {{-- Chili --}}
-                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 8c3-3 8-3 11 0 3 3 1 8-3 11-4 3-9 2-11-2-2-3 0-7 3-9Z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 8c0-3 2-5 5-5"/>
-                                <path stroke-linecap="round" d="M5 7c-2-1-3 0-3 2"/>
-                            </svg>
-                            @break
-
-                        @default
-                            {{-- General produce --}}
-                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4-2-7-6-7-11 0-2 1-4 3-5 2 0 4 1 4 4 0-3 2-4 4-4 2 1 3 3 3 5 0 5-3 9-7 11Z"/>
-                                <path stroke-linecap="round" d="M12 20c0-5 2-8 5-11"/>
-                            </svg>
-
-                    @endswitch
+                    <x-public.category-icon :slug="$category->slug" class="h-6 w-6" />
 
                 </div>
 
                 <div class="min-w-0">
-                    <h3 class="truncate text-sm font-bold text-[#29372D] transition group-hover:text-[#43834D]">
+                    <h3 class="text-sm font-bold leading-snug text-[#29372D] transition group-hover:text-[#43834D]">
                         {{ $category->name }}
                     </h3>
 
-                    <p class="mt-1 text-xs text-[#929B92]">
-                        {{ $category->products_count }} produk
+                    <p class="mt-1 text-xs text-[#6F7A70]">
+                        {{ $category->products_count > 0 ? $category->products_count.' produk tersedia' : 'Segera hadir' }}
                     </p>
                 </div>
 
@@ -298,7 +236,7 @@
                         @if ($product->primaryImage)
 
                             <img
-                                src="{{ asset('storage/' . $product->primaryImage->image_path) }}"
+                                src="{{ $product->primaryImage->url }}"
                                 alt="{{ $product->name }}"
                                 loading="lazy"
                                 class="h-40 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-52"
@@ -340,20 +278,33 @@
 
                         <div class="mt-3 border-t border-[#F0F2ED] pt-3">
                             <div class="flex items-center justify-between gap-2">
-                                <p class="truncate text-xs text-[#879087]">
-                                    {{ $product->farmer?->user?->name ?? 'Petani lokal' }}
+                                <p class="truncate text-xs font-medium text-[#5F6B60]">
+                                    {{ $product->farmer?->farm_name ?? $product->farmer?->user?->name ?? 'Petani lokal' }}
                                 </p>
 
                                 @if ($product->reviews_count > 0)
                                     <span class="shrink-0 text-xs font-semibold text-[#A17B37]">
                                         ★ {{ number_format($product->reviews_avg_rating, 1) }}
+                                        <span class="font-normal text-[#879087]">({{ $product->reviews_count }})</span>
                                     </span>
                                 @endif
                             </div>
 
-                            <p class="mt-1 text-[11px] text-[#A0A8A0]">
-                                Stok {{ $product->stock }} {{ $product->unit }}
-                            </p>
+                            <div class="mt-1 flex items-center justify-between gap-2 text-[11px]">
+                                <span class="truncate text-[#879087]">
+                                    {{ $product->farmer?->city ?? 'Indonesia' }}
+                                </span>
+
+                                @if ($product->stock <= 10)
+                                    <span class="shrink-0 font-semibold text-[#B86A1D]">
+                                        Sisa {{ $product->stock }} {{ $product->unit }}
+                                    </span>
+                                @else
+                                    <span class="shrink-0 text-[#879087]">
+                                        Stok {{ $product->stock }} {{ $product->unit }}
+                                    </span>
+                                @endif
+                            </div>
                         </div>
 
                     </div>
@@ -422,7 +373,7 @@
                 loading="lazy"
                 class="absolute inset-0 h-full w-full object-cover"
             >
-            <div class="absolute inset-0 bg-linear-gradient-to-r from-brand/30 to-transparent"></div>
+            <div class="absolute inset-0 bg-linear-to-r from-brand/40 to-transparent"></div>
         </div>
 
     </div>
